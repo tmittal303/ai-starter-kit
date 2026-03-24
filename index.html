@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools Directory — promptly.human</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --warm-white: #fffef9;
+      --amber: #d4820a;
+      --amber-light: #f0a832;
+      --amber-pale: #fef3d8;
+      --brown: #2c1a0e;
+      --brown-mid: #5c3d1e;
+      --brown-light: #8b6340;
+      --gray: #6b6460;
+      --border: #e8ddd0;
+      --shadow: rgba(44, 26, 14, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--brown);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,130,10,0.25), transparent 70%);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,168,50,0.15), transparent 70%);
+    }
+    .header-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 900;
+      color: var(--warm-white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    header h1 span { color: var(--amber-light); }
+    header p {
+      font-size: 16px;
+      color: rgba(255,254,249,0.65);
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .header-tag {
+      display: inline-block;
+      background: rgba(212,130,10,0.2);
+      color: var(--amber-light);
+      border: 1px solid rgba(212,130,10,0.3);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* SEARCH & FILTER */
+    .controls {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+    }
+    .search-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--brown-light);
+      pointer-events: none;
+    }
+    #search {
+      width: 100%;
+      padding: 14px 16px 14px 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--warm-white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--brown);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #search:focus { border-color: var(--amber); }
+    #search::placeholder { color: var(--brown-light); opacity: 0.6; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: var(--warm-white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .filter-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: white;
+    }
+
+    /* GRID */
+    .grid-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .results-count {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+    .results-count span { font-weight: 600; color: var(--brown-mid); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      border-color: var(--amber);
+      box-shadow: 0 6px 24px var(--shadow);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--amber-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .card-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 100px;
+      text-transform: uppercase;
+    }
+    .badge-free { background: #d4f4dd; color: #1a6b35; }
+    .badge-paid { background: #fde8d8; color: #a03010; }
+    .badge-freemium { background: #e8e4ff; color: #4a2fa0; }
+    .badge-new { background: var(--amber-pale); color: var(--amber); }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+    .card-category {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--gray);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .card-best-for {
+      font-size: 11px;
+      color: var(--brown-light);
+    }
+    .card-best-for strong { color: var(--brown-mid); }
+    .card-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-link:hover { color: var(--amber-light); }
+
+    /* HIDDEN */
+    .card.hidden { display: none; }
+
+    /* EMPTY STATE */
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray);
+      display: none;
+    }
+    .empty.show { display: block; }
+    .empty-emoji { font-size: 40px; margin-bottom: 12px; }
+    .empty h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--brown-mid); margin-bottom: 8px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      text-align: center;
+      padding: 36px 24px;
+      color: rgba(255,254,249,0.5);
+      font-size: 13px;
+    }
+    footer a { color: var(--amber-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer p { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">promptly.human</div>
+  <h1>AI Tools <span>Directory</span></h1>
+  <p>The best AI tools for real people — curated, categorized, and actually worth your time.</p>
+  <span class="header-tag">✨ Updated regularly</span>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Search tools by name or use case..." oninput="filterTools()" />
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All Tools</button>
+    <button class="filter-btn" onclick="setFilter('writing', this)">✍️ Writing</button>
+    <button class="filter-btn" onclick="setFilter('image', this)">🎨 Image</button>
+    <button class="filter-btn" onclick="setFilter('video', this)">🎬 Video</button>
+    <button class="filter-btn" onclick="setFilter('productivity', this)">📅 Productivity</button>
+    <button class="filter-btn" onclick="setFilter('research', this)">🔎 Research</button>
+    <button class="filter-btn" onclick="setFilter('audio', this)">🎧 Audio</button>
+    <button class="filter-btn" onclick="setFilter('automation', this)">⚡ Automation</button>
+    <button class="filter-btn" onclick="setFilter('free', this)">💚 Free</button>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <p class="results-count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <div class="empty-emoji">🤔</div>
+    <h3>No tools found</h3>
+    <p>Try a different search or category</p>
+  </div>
+</div>
+
+<footer>
+  <p>Built by <a href="https://instagram.com/promptly.human">@promptly.human</a> — AI tools for real people</p>
+  <p>Follow on Instagram for weekly AI tips & tool reviews</p>
+</footer>
+
+<script>
+const tools = [
+  { name: "ChatGPT", icon: "🤖", category: "writing", pricing: "freemium", desc: "The most popular AI assistant. Great for writing, brainstorming, coding help, and everyday questions.", bestFor: "Everything general", url: "https://chat.openai.com", tags: ["writing","productivity","research"] },
+  { name: "Claude", icon: "🧠", category: "writing", pricing: "freemium", desc: "Anthropic's AI — excellent for long documents, nuanced writing, analysis, and honest feedback.", bestFor: "Long-form writing & analysis", url: "https://claude.ai", tags: ["writing","productivity","research"] },
+  { name: "Gemini", icon: "✨", category: "writing", pricing: "freemium", desc: "Google's AI, deeply integrated with Google Docs, Gmail, and Sheets. Great for research tasks.", bestFor: "Google Workspace users", url: "https://gemini.google.com", tags: ["writing","productivity","research"] },
+  { name: "Midjourney", icon: "🖼️", category: "image", pricing: "paid", desc: "The gold standard for stunning AI art. Produces high-quality, artistic images with a unique aesthetic.", bestFor: "Beautiful artistic images", url: "https://midjourney.com", tags: ["image"] },
+  { name: "DALL·E 3", icon: "🎨", category: "image", pricing: "freemium", desc: "OpenAI's image generator, built into ChatGPT. Great for quick, realistic visuals with text prompts.", bestFor: "Quick visuals in ChatGPT", url: "https://openai.com/dall-e-3", tags: ["image"] },
+  { name: "Canva AI", icon: "🟦", category: "image", pricing: "freemium", desc: "AI-powered design platform. Generate images, resize content, and create graphics without design skills.", bestFor: "Social media graphics", url: "https://canva.com", tags: ["image","writing"] },
+  { name: "Adobe Firefly", icon: "🔥", category: "image", pricing: "freemium", desc: "Adobe's AI image generator — commercially safe images, integrated into Photoshop and Illustrator.", bestFor: "Commercial-safe visuals", url: "https://firefly.adobe.com", tags: ["image"] },
+  { name: "Runway", icon: "🎬", category: "video", pricing: "freemium", desc: "AI video generation and editing. Create video from text or transform your footage with AI effects.", bestFor: "AI video creation", url: "https://runwayml.com", tags: ["video"] },
+  { name: "CapCut", icon: "✂️", category: "video", pricing: "free", desc: "Free video editor with powerful AI features — auto-captions, background removal, and smart cuts.", bestFor: "Short-form content & Reels", url: "https://capcut.com", tags: ["video"] },
+  { name: "Descript", icon: "🎙️", category: "video", pricing: "freemium", desc: "Edit audio and video by editing the transcript. Record, transcribe, and publish podcasts & videos.", bestFor: "Podcasters & video editors", url: "https://descript.com", tags: ["video","audio"] },
+  { name: "ElevenLabs", icon: "🔊", category: "audio", pricing: "freemium", desc: "Best-in-class AI voice cloning and text-to-speech. Sounds genuinely human.", bestFor: "Voiceovers & voice cloning", url: "https://elevenlabs.io", tags: ["audio"] },
+  { name: "Suno", icon: "🎵", category: "audio", pricing: "free", desc: "Generate full songs with lyrics from a simple text prompt. Surprisingly good across many genres.", bestFor: "AI music generation", url: "https://suno.ai", tags: ["audio"] },
+  { name: "Otter.ai", icon: "🦦", category: "productivity", pricing: "freemium", desc: "Live transcription and AI meeting summaries. Works with Zoom, Google Meet, and Microsoft Teams.", bestFor: "Meeting notes & transcription", url: "https://otter.ai", tags: ["productivity"] },
+  { name: "Notion AI", icon: "📓", category: "productivity", pricing: "paid", desc: "AI built into Notion — summarize notes, draft content, brainstorm, and manage projects in one place.", bestFor: "Notion power users", url: "https://notion.so/product/ai", tags: ["productivity","writing"] },
+  { name: "Gamma", icon: "📊", category: "productivity", pricing: "freemium", desc: "AI-generated presentations, documents, and websites. Go from outline to polished deck in minutes.", bestFor: "Presentations without PowerPoint pain", url: "https://gamma.app", tags: ["productivity","writing"] },
+  { name: "Perplexity", icon: "🔎", category: "research", pricing: "freemium", desc: "AI-powered search engine that gives cited, up-to-date answers. No more link-clicking rabbit holes.", bestFor: "Research with citations", url: "https://perplexity.ai", tags: ["research"] },
+  { name: "n8n", icon: "⚡", category: "automation", pricing: "freemium", desc: "Open-source workflow automation. Connect apps, build AI pipelines, and automate repetitive tasks.", bestFor: "Tech-savvy automation builders", url: "https://n8n.io", tags: ["automation"] },
+  { name: "Make.com", icon: "🔗", category: "automation", pricing: "freemium", desc: "Visual automation platform (formerly Integromat). Easier than n8n, great for non-coders.", bestFor: "No-code automation", url: "https://make.com", tags: ["automation"] },
+  { name: "Zapier", icon: "⚡", category: "automation", pricing: "freemium", desc: "The most popular automation tool. Connects 6,000+ apps with an easy drag-and-drop interface.", bestFor: "Simple app-to-app automation", url: "https://zapier.com", tags: ["automation"] },
+  { name: "Leonardo AI", icon: "🦁", category: "image", pricing: "freemium", desc: "Powerful image generation with consistent style control. Great for characters, game art, and brand visuals.", bestFor: "Consistent style & characters", url: "https://leonardo.ai", tags: ["image"] },
+];
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+function renderCards() {
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  grid.innerHTML = '';
+  let visible = 0;
+
+  tools.forEach(tool => {
+    const matchesFilter = activeFilter === 'all'
+      ? true
+      : activeFilter === 'free'
+      ? tool.pricing === 'free'
+      : tool.tags.includes(activeFilter);
+
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = !q
+      || tool.name.toLowerCase().includes(q)
+      || tool.desc.toLowerCase().includes(q)
+      || tool.bestFor.toLowerCase().includes(q)
+      || tool.category.toLowerCase().includes(q);
+
+    if (matchesFilter && matchesSearch) {
+      visible++;
+      const badgeMap = {
+        free: '<span class="badge badge-free">Free</span>',
+        paid: '<span class="badge badge-paid">Paid</span>',
+        freemium: '<span class="badge badge-freemium">Freemium</span>',
+      };
+      grid.innerHTML += `
+        <div class="card">
+          <div class="card-top">
+            <div class="card-icon">${tool.icon}</div>
+            <div class="card-badges">${badgeMap[tool.pricing] || ''}</div>
+          </div>
+          <div>
+            <div class="card-category">${tool.category}</div>
+            <div class="card-name">${tool.name}</div>
+          </div>
+          <div class="card-desc">${tool.desc}</div>
+          <div class="card-footer">
+            <span class="card-best-for"><strong>Best for:</strong> ${tool.bestFor}</span>
+            <a class="card-link" href="${tool.url}" target="_blank">Visit →</a>
+          </div>
+        </div>`;
+    }
+  });
+
+  count.innerHTML = `Showing <span>${visible}</span> of <span>${tools.length}</span> tools`;
+  empty.classList.toggle('show', visible === 0);
+}
+
+function setFilter(val, btn) {
+  activeFilter = val;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function filterTools() {
+  searchQuery = document.getElementById('search').value;
+  renderCards();
+}
+
+renderCards();
+</script>
+</body>
+</html>
